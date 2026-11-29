@@ -86,7 +86,6 @@ overrides:
   serialize-javascript: 7.1.3
   unstorage: ^1.17.5
   vitest: 4.1.9
-  vue-router: 5.5.1
 
 verifyDepsBeforeRun: install
 

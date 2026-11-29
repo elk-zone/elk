@@ -232,9 +232,11 @@ async function render(content: string, options?: ContentParseOptions) {
 }
 
 // mocks
-vi.mock('vue-router', async () => {
+vi.mock('vue-router', async (importOriginal) => {
   const { defineComponent, h } = await import('vue')
+  const original = await importOriginal<typeof import('vue-router')>()
   return {
+    ...original,
     RouterLink: defineComponent({
       setup(props, { slots }) {
         return () => h('a', props, { default: () => slots?.default?.() })

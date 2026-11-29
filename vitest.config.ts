@@ -14,7 +14,7 @@ export default defineConfig({
           name: 'nuxt',
           retry: 3,
           setupFiles: [
-            '../tests/setup.ts',
+            './tests/setup.ts',
           ],
           environmentOptions: {
             nuxt: {

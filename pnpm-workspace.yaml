@@ -96,3 +96,8 @@ allowBuilds:
   sharp: true
   simple-git-hooks: true
   vue-demi: false
+
+patchedDependencies:
+  # TODO: remove once @nuxt/test-utils ships the fix for:
+  # https://github.com/nuxt/test-utils/issues/1891
+  '@nuxt/test-utils@4.4.0': patches/@nuxt__test-utils@4.4.0.patch

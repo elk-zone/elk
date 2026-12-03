@@ -100,7 +100,10 @@
     "remove_label": "Remove attachment"
   },
   "collection": {
+    "action_error": "There was an error while updating the collection",
+    "add_account": "Add account to this collection",
     "cancel_edit": "Cancel editing",
+    "cannot_feature": "This account cannot be featured in a collection",
     "clear_error": "Clear error",
     "create": "Create collection",
     "create_failed": "There was an error while creating the collection",
@@ -112,9 +115,14 @@
     "empty": "No accounts in this collection yet.",
     "error_prefix": "Error: ",
     "item_count": "{0} accounts|{0} account|{0} accounts",
+    "limit_reached": "A collection can contain up to 25 accounts",
     "name_placeholder": "Collection name",
     "no_collections": "No collections yet.",
-    "save": "Save changes"
+    "pending": "Pending",
+    "remove_account": "Remove account from this collection",
+    "save": "Save changes",
+    "search_desc": "Search for an account to add to this collection",
+    "search_placeholder": "Search for an account"
   },
   "command": {
     "activate": "Activate",

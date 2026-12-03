@@ -100,13 +100,21 @@
     "remove_label": "Remove attachment"
   },
   "collection": {
+    "cancel_edit": "Cancel editing",
+    "clear_error": "Clear error",
     "create": "Create collection",
     "create_failed": "There was an error while creating the collection",
     "created_by": "Created by",
+    "delete": "Delete this collection",
+    "delete_error": "There was an error while deleting the collection",
+    "edit": "Edit this collection",
+    "edit_error": "There was an error while updating the collection",
     "empty": "No accounts in this collection yet.",
+    "error_prefix": "Error: ",
     "item_count": "{0} accounts|{0} account|{0} accounts",
     "name_placeholder": "Collection name",
-    "no_collections": "No collections yet."
+    "no_collections": "No collections yet.",
+    "save": "Save changes"
   },
   "command": {
     "activate": "Activate",
@@ -152,6 +160,12 @@
     "common": {
       "cancel": "No",
       "confirm": "Yes"
+    },
+    "delete_collection": {
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "description": "Are you sure you want to delete the \"{0}\" collection?",
+      "title": "Delete collection"
     },
     "delete_list": {
       "cancel": "Cancel",

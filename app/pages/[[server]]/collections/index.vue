@@ -85,6 +85,28 @@ function clearError(focusInput: boolean) {
     nextTick(() => inputRef.value?.focus())
   }
 }
+
+function updateEntry(collection: mastodon.v1.Collection) {
+  if (!collectionsData.value) {
+    return
+  }
+
+  collectionsData.value = {
+    ...collectionsData.value,
+    collections: collectionsData.value.collections.map(c => c.id === collection.id ? collection : c),
+  }
+}
+
+function removeEntry(id: string) {
+  if (!collectionsData.value) {
+    return
+  }
+
+  collectionsData.value = {
+    ...collectionsData.value,
+    collections: collectionsData.value.collections.filter(c => c.id !== id),
+  }
+}
 </script>
 
 <template>
@@ -105,30 +127,41 @@ function clearError(focusInput: boolean) {
     </div>
 
     <div v-if="activeCollections?.length" divide-y divide="$c-border">
-      <NuxtLink
-        v-for="collection in activeCollections"
-        :key="collection.id"
-        :to="{
-          name: 'collection',
-          params: { server: currentServer, id: collection.id },
-        }"
-        block p-4 hover:bg-active transition-100
-      >
-        <div flex items-center gap-3>
-          <div i-ri:shapes-line text-xl shrink-0 text-secondary />
-          <div flex="~ col" min-w-0>
-            <div font-bold truncate>
-              {{ collection.name }}
-            </div>
-            <div v-if="collection.description" text-sm text-secondary truncate>
-              {{ collection.description }}
-            </div>
-            <div text-sm text-secondary>
-              <CommonLocalizedNumber keypath="collection.item_count" :count="collection.itemCount" />
+      <template v-if="tab === 'my_collections'">
+        <CollectionEntry
+          v-for="collection in activeCollections"
+          :key="collection.id"
+          :model-value="collection"
+          @update:model-value="updateEntry"
+          @collection-removed="removeEntry"
+        />
+      </template>
+      <template v-else>
+        <NuxtLink
+          v-for="collection in activeCollections"
+          :key="collection.id"
+          :to="{
+            name: 'collection',
+            params: { server: currentServer, id: collection.id },
+          }"
+          block p-4 hover:bg-active transition-100
+        >
+          <div flex items-center gap-3>
+            <div i-ri:shapes-line text-xl shrink-0 text-secondary />
+            <div flex="~ col" min-w-0>
+              <div font-bold truncate>
+                {{ collection.name }}
+              </div>
+              <div v-if="collection.description" text-sm text-secondary truncate>
+                {{ collection.description }}
+              </div>
+              <div text-sm text-secondary>
+                <CommonLocalizedNumber keypath="collection.item_count" :count="collection.itemCount" />
+              </div>
             </div>
           </div>
-        </div>
-      </NuxtLink>
+        </NuxtLink>
+      </template>
     </div>
     <div v-else-if="collectionsNotSupported" p-4 text-secondary text-sm text-center>
       {{ $t('error.collections_not_supported') }}

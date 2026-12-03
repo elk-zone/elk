@@ -18,7 +18,7 @@ export interface PushPayload {
 export interface UserLogin {
   server: string
   token?: string
-  account: mastodon.v1.AccountCredentials
+  account: mastodon.v1.CredentialAccount
 }
 
 export interface NotificationInfo {

@@ -74,7 +74,7 @@ export const characterLimit = computed(() => currentInstance.value?.configuratio
 
 export async function loginTo(
   masto: ElkMasto,
-  user: Overwrite<UserLogin, { account?: mastodon.v1.AccountCredentials }>,
+  user: Overwrite<UserLogin, { account?: mastodon.v1.CredentialAccount }>,
 ) {
   const { client } = masto
   const instance = mastoLogin(masto, user)
@@ -130,7 +130,7 @@ const accountPreferencesMap = new Map<string, Partial<mastodon.v1.Preference>>()
  * @param account
  * @returns `true` when user ticked the preference to always expand posts with content warnings
  */
-export function getExpandSpoilersByDefault(account: mastodon.v1.AccountCredentials) {
+export function getExpandSpoilersByDefault(account: mastodon.v1.CredentialAccount) {
   return accountPreferencesMap.get(account.acct)?.['reading:expand:spoilers'] ?? false
 }
 
@@ -138,7 +138,7 @@ export function getExpandSpoilersByDefault(account: mastodon.v1.AccountCredentia
  * @param account
  * @returns `true` when user selected "Always show media" as Media Display preference
  */
-export function getExpandMediaByDefault(account: mastodon.v1.AccountCredentials) {
+export function getExpandMediaByDefault(account: mastodon.v1.CredentialAccount) {
   return accountPreferencesMap.get(account.acct)?.['reading:expand:media'] === 'show_all'
 }
 
@@ -146,7 +146,7 @@ export function getExpandMediaByDefault(account: mastodon.v1.AccountCredentials)
  * @param account
  * @returns `true` when user selected "Always hide media" as Media Display preference
  */
-export function getHideMediaByDefault(account: mastodon.v1.AccountCredentials) {
+export function getHideMediaByDefault(account: mastodon.v1.CredentialAccount) {
   return accountPreferencesMap.get(account.acct)?.['reading:expand:media'] === 'hide_all'
 }
 

@@ -15,7 +15,7 @@ export interface AppInfo {
 export interface UserLogin {
   server: string
   token?: string
-  account: mastodon.v1.AccountCredentials
+  account: mastodon.v1.CredentialAccount
   vapidKey?: string
   pushSubscription?: mastodon.v1.WebPushSubscription
 }

@@ -51,6 +51,8 @@ const filterIconMap: Record<mastodon.v1.NotificationType, string> = {
   'admin.report': 'i-ri:flag-line',
   'severed_relationships': 'i-ri:user-unfollow-line',
   'moderation_warning': 'i-ri:error-warning-line',
+  'added_to_collection': 'i-ri:shapes-line',
+  'collection_update': 'i-ri:shapes-line',
 }
 
 const filterText = computed(() => `${t('tab.notifications_more_tooltip')}${filter.value ? `: ${t(`tab.notifications_${filter.value}`)}` : ''}`)

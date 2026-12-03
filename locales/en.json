@@ -100,9 +100,12 @@
     "remove_label": "Remove attachment"
   },
   "collection": {
+    "create": "Create collection",
+    "create_failed": "There was an error while creating the collection",
     "created_by": "Created by",
     "empty": "No accounts in this collection yet.",
     "item_count": "{0} accounts|{0} account|{0} accounts",
+    "name_placeholder": "Collection name",
     "no_collections": "No collections yet."
   },
   "command": {

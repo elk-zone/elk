@@ -171,7 +171,7 @@ function removeEntry(id: string) {
     </div>
 
     <form
-      v-if="tab === 'my_collections'"
+      v-if="tab === 'my_collections' && !collectionsNotSupported"
       border="t base"
       p-4 w-full
       flex="~ wrap" relative gap-3

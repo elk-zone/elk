@@ -18,7 +18,6 @@ RUN apk add git --no-cache
 # Prepare build deps ( ignore postinstall scripts for now )
 COPY package.json ./
 COPY pnpm-workspace.yaml ./
-COPY patches ./patches/
 COPY pnpm-lock.yaml ./
 RUN pnpm i --frozen-lockfile --ignore-scripts
 

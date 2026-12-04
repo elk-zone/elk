@@ -33,6 +33,7 @@ const { accounts: searchAccounts, loading: searchLoading } = useSearch(query)
 const results = computed(() => query.value.trim().length === 0 ? [] : searchAccounts.value)
 
 const actionError = ref<string | undefined>(undefined)
+const actionBusy = ref(false)
 const isAtLimit = computed(() => (collection.value?.itemCount ?? 0) >= 25)
 
 function getItem(accountId: string) {
@@ -55,10 +56,11 @@ function addBlockedReason(account: mastodon.v1.Account) {
 }
 
 async function addAccount(account: mastodon.v1.Account) {
-  if (!collectionData.value) {
+  if (actionBusy.value || !collectionData.value) {
     return
   }
 
+  actionBusy.value = true
   actionError.value = undefined
   try {
     const { collectionItem } = await client.v1.collections.$select(collectionId.value).items.create({
@@ -79,14 +81,18 @@ async function addAccount(account: mastodon.v1.Account) {
     console.error(err)
     actionError.value = (err as Error).message
   }
+  finally {
+    actionBusy.value = false
+  }
 }
 
 async function removeAccount(account: mastodon.v1.Account) {
   const item = getItem(account.id)
-  if (!item || !collectionData.value) {
+  if (actionBusy.value || !item || !collectionData.value) {
     return
   }
 
+  actionBusy.value = true
   actionError.value = undefined
   try {
     await client.v1.collections.$select(collectionId.value).items.$select(item.id).remove()
@@ -103,6 +109,9 @@ async function removeAccount(account: mastodon.v1.Account) {
   catch (err) {
     console.error(err)
     actionError.value = (err as Error).message
+  }
+  finally {
+    actionBusy.value = false
   }
 }
 
@@ -213,7 +222,7 @@ useHydratedHead({
                     border-dark
                     btn-action-icon
                     bg-base
-                    :disabled="!isInCollection(result.data.id) && !!addBlockedReason(result.data)"
+                    :disabled="actionBusy || (!isInCollection(result.data.id) && !!addBlockedReason(result.data))"
                     :hover="isInCollection(result.data.id) ? 'text-red' : 'text-green'"
                     @click="isInCollection(result.data.id) ? removeAccount(result.data) : addAccount(result.data)"
                   >
@@ -287,6 +296,7 @@ useHydratedHead({
                   border-dark
                   btn-action-icon
                   bg-base
+                  :disabled="actionBusy"
                   @click="removeAccount(account)"
                 >
                   <span aria-hidden="true" i-ri:user-minus-line />

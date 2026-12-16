@@ -99,6 +99,12 @@
     "edit_title": "Descrizione",
     "remove_label": "Rimuovi allegato"
   },
+  "collection": {
+    "created_by": "Creata da",
+    "empty": "Non ci sono ancora account in questa collezione.",
+    "item_count": "{0} account|{0} account|{0} account",
+    "no_collections": "Nessuna collezione."
+  },
   "command": {
     "activate": "Attiva",
     "complete": "Completa",
@@ -108,7 +114,7 @@
     "sign_in_desc": "Aggiungi account esistente",
     "switch_account": "Passa a {0}",
     "switch_account_desc": "Cambia account",
-    "toggle_dark_mode": "Aspetto scuro",
+    "toggle_dark_mode": "Modalità scura",
     "toggle_zen_mode": "Modalità zen"
   },
   "common": {
@@ -192,6 +198,8 @@
   },
   "error": {
     "account_not_found": "Account {0} non trovato",
+    "collection_not_found": "Collezione non trovata",
+    "collections_not_supported": "Il server non è compatibile con le collezioni.",
     "explore_list_empty": "Non c'è niente in tendenza al momento. Torna più tardi!",
     "file_size_cannot_exceed_n_mb": "La dimensione del file non può superare {0}MB",
     "quote_fetch_error": "Impossibile ottenere il post citato",
@@ -300,8 +308,8 @@
     "show_reblogs": "Mostra reblog da {0}",
     "show_untranslated": "Mostra versione originale",
     "toggle_theme": {
-      "dark": "Usa aspetto scuro",
-      "light": "Usa aspetto chiaro"
+      "dark": "Usa modalità scura",
+      "light": "Usa modalità chiara"
     },
     "translate_post": "Traduci post",
     "unblock_account": "Sblocca {0}",
@@ -320,6 +328,7 @@
     "blocked_users": "Utenti bloccati",
     "bookmarks": "Segnalibri",
     "built_at": "Sviluppato {0}",
+    "collections": "Collezioni",
     "compose": "Componi",
     "conversations": "Conversazioni",
     "docs": "Documentazione",
@@ -347,7 +356,9 @@
     "zen_mode": "Modalità zen"
   },
   "notification": {
+    "added_you_to_collection": "ti ha aggiunto a una collezione",
     "and": "e",
+    "collection_updated": "ha aggiornato una collezione di cui fai parte",
     "favourited_post": "ha apprezzato il tuo post",
     "followed_you": "ti ha iniziato a seguire",
     "followed_you_count": "{0} persone ti hanno cominciato a seguire|{0} persona ti ha cominciato a seguire|{0} persone ti hanno cominciato a seguire",
@@ -382,8 +393,10 @@
     "install": "Installa",
     "install_title": "Installa Elk",
     "screenshots": {
-      "dark": "Schermata di Elk con aspetto chiaro",
-      "light": "Schermata di Elk con aspetto scuro"
+      "dark": "Schermata di Elk per desktop in modalità scura",
+      "dark_mobile": "Schermata di Elk per mobile in modalità scura",
+      "light": "Schermata di Elk per desktop in modalità chiara",
+      "light_mobile": "Schermata di Elk per mobile in modalità chiara"
     },
     "title": "Nuova versione di Elk disponibile!",
     "update": "Aggiorna",
@@ -458,6 +471,9 @@
   "search": {
     "search_desc": "Cerca persone e hashtag",
     "search_empty": "Nessun risultato per questi termini di ricerca"
+  },
+  "server": {
+    "thumbnail_description": "Anteprima del server {0}"
   },
   "settings": {
     "about": {
@@ -690,10 +706,13 @@
   },
   "tab": {
     "accounts": "Account",
+    "collections": "Collezioni",
     "for_you": "Per te",
     "hashtags": "Hashtag",
+    "in_collections": "Con te",
     "list": "Lista",
     "media": "Media",
+    "my_collections": "Le mie collezioni",
     "news": "Notizie",
     "notifications_admin": {
       "report": "Segnalazione",

@@ -1,6 +1,14 @@
 import type { mastodon } from 'masto'
 
 export const UserLinkRE = /^(?:https:\/)?\/([^/]+)\/@([^/]+)$/
+
+/**
+ * Host of a mention link. Mastodon's mobile site is `m.<instance>`, the same
+ * accounts as the instance itself. Any other subdomain is the instance name.
+ */
+export function mentionHost(host: string) {
+  return host.replace(/^m\.(.+\..+)$/i, '$1')
+}
 export const TagLinkRE = /^https?:\/\/([^/]+)\/tags\/([^/]+)\/?$/
 export const HTMLTagRE = /<[^>]+>/g
 

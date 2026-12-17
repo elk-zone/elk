@@ -36,7 +36,7 @@ const { data: listInfo, refresh } = await useAsyncData(() => `list-${list.value}
 
 if (listInfo) {
   useHydratedHead({
-    title: () => `${listInfo.value.title} | ${route.fullPath.endsWith('/accounts') ? t('tab.accounts') : t('tab.posts')} | ${t('nav.lists')}`,
+    title: () => `${listInfo.value?.title || t('nav.list')} | ${route.fullPath.endsWith('/accounts') ? t('tab.accounts') : t('tab.posts')} | ${t('nav.lists')}`,
   })
 }
 
@@ -50,7 +50,7 @@ onReactivated(() => {
 <template>
   <MainContent back>
     <template #title>
-      <span text-lg font-bold>{{ listInfo ? listInfo.title : t('nav.list') }}</span>
+      <span text-lg font-bold>{{ listInfo?.title || t('nav.list') }}</span>
     </template>
     <template #header>
       <CommonRouteTabs replace :options="tabs" />

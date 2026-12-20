@@ -282,7 +282,7 @@ export function useUploadMediaAttachment(draft: Ref<DraftItem>) {
       }
       else {
         isExceedingAttachmentLimit.value = true
-        failedAttachments.value = [...failedAttachments.value, [file.name, t('state.attachments_limit_error')]]
+        failedAttachments.value = [...failedAttachments.value, [file.name, t('state.attachments_limit_error', [limit])]]
       }
     }
     isUploading.value = false

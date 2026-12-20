@@ -27,7 +27,7 @@ function shareAccount() {
 async function toggleReblogs() {
   if (!relationship.value!.showingReblogs) {
     const dialogChoice = await openConfirmDialog({
-      title: t('confirm.show_reblogs.title'),
+      title: t('confirm.show_reblogs.title', [account.acct]),
       description: t('confirm.show_reblogs.description', [account.acct]),
       confirm: t('confirm.show_reblogs.confirm'),
       cancel: t('confirm.show_reblogs.cancel'),

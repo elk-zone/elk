@@ -79,7 +79,7 @@ export async function toggleMuteAccount(relationship: mastodon.v1.Relationship, 
   let notifications = true // default true = mute notifications
   if (!relationship!.muting) {
     const confirmMute = await openConfirmDialog({
-      title: i18n.t('confirm.mute_account.title'),
+      title: i18n.t('confirm.mute_account.title', [account.acct]),
       description: i18n.t('confirm.mute_account.description', [account.acct]),
       confirm: i18n.t('confirm.mute_account.confirm'),
       cancel: i18n.t('confirm.mute_account.cancel'),
@@ -107,7 +107,7 @@ export async function toggleBlockAccount(relationship: mastodon.v1.Relationship,
 
   if (!relationship!.blocking) {
     const confirmBlock = await openConfirmDialog({
-      title: i18n.t('confirm.block_account.title'),
+      title: i18n.t('confirm.block_account.title', [account.acct]),
       description: i18n.t('confirm.block_account.description', [account.acct]),
       confirm: i18n.t('confirm.block_account.confirm'),
       cancel: i18n.t('confirm.block_account.cancel'),
@@ -127,7 +127,7 @@ export async function toggleBlockDomain(relationship: mastodon.v1.Relationship, 
   if (!relationship!.domainBlocking) {
     const domain = getServerName(account)
     const confirmDomainBlock = await openConfirmDialog({
-      title: i18n.t('confirm.block_domain.title'),
+      title: i18n.t('confirm.block_domain.title', [domain]),
       description: i18n.t('confirm.block_domain.description', [domain]),
       confirm: i18n.t('confirm.block_domain.confirm'),
       cancel: i18n.t('confirm.block_domain.cancel'),

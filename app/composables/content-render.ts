@@ -12,7 +12,6 @@ import ContentMentionGroup from '~/components/content/ContentMentionGroup.vue'
 import Emoji from '~/components/emoji/Emoji.vue'
 import { parseMastodonHTML } from './content-parse'
 
-const SERVER_DOMAIN_REGEX = /(.+\.)(.+\..+)/
 const WHITESPACE_SPLIT_REGEX = /\s/g
 
 function getTextualAstComponents(astChildren: Node[]): string {
@@ -151,7 +150,7 @@ function handleMention(el: Node) {
       const matchUser = href.match(UserLinkRE)
       if (matchUser) {
         const [, server, username] = matchUser
-        const handle = `${username}@${server.replace(SERVER_DOMAIN_REGEX, '$2')}`
+        const handle = `${username}@${mentionHost(server)}`
         el.attributes.href = `/${server}/@${username}`
         addBdiNode(el)
         return h(AccountHoverWrapper, { handle, class: 'inline-block' }, () => nodeToVNode(el))

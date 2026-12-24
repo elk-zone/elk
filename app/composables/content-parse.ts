@@ -29,7 +29,6 @@ const EMOJI_SPLIT_REGEX = {
   WITH_COLON: /\s?:([\w-]+):/g,
   WITHOUT_COLON: /:([\w-]+):/g,
 }
-const SERVER_DOMAIN_REGEX = /(.+\.)(.+\..+)/
 
 export interface ContentParseOptions {
   emojis?: Record<string, mastodon.v1.CustomEmoji>
@@ -751,7 +750,7 @@ function hrefToHandle(href: string): string | undefined {
   const matchUser = href.match(UserLinkRE)
   if (matchUser) {
     const [, server, username] = matchUser
-    return `${username}@${server.replace(SERVER_DOMAIN_REGEX, '$2')}`
+    return `${username}@${mentionHost(server)}`
   }
 }
 

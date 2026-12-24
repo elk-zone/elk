@@ -1,6 +1,17 @@
 import type { mastodon } from 'masto'
 
 export const UserLinkRE = /^(?:https:\/)?\/([^/]+)\/@([^/]+)$/
+
+/** Strips Mastodon's `m.` mobile host prefix when the remainder is a multi-label domain. */
+const MobileMentionHostRE = /^m\.((?:[^.]+\.)+[^.]+)$/i
+
+/**
+ * Host of a mention link. Mastodon's mobile site is `m.<instance>`, the same
+ * accounts as the instance itself. Any other subdomain is the instance name.
+ */
+export function mentionHost(host: string) {
+  return host.replace(MobileMentionHostRE, '$1')
+}
 export const TagLinkRE = /^https?:\/\/([^/]+)\/tags\/([^/]+)\/?$/
 export const HTMLTagRE = /<[^>]+>/g
 

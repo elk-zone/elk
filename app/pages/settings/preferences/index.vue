@@ -220,6 +220,15 @@ const userSettings = useUserSettings()
           {{ $t('settings.preferences.user_picker_description') }}
         </template>
       </SettingsToggleItem>
+      <SettingsToggleItem
+        :checked="getPreferences(userSettings, 'experimentalFediScrobble')"
+        @click="togglePreferences('experimentalFediScrobble')"
+      >
+        {{ $t('settings.preferences.fediscrobble') }}
+        <template #description>
+          {{ $t('settings.preferences.fediscrobble_description') }}
+        </template>
+      </SettingsToggleItem>
     </section>
   </MainContent>
 </template>

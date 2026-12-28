@@ -27,6 +27,7 @@
     "follows_you": "Follows you",
     "go_to_profile": "Go to profile",
     "joined": "Joined",
+    "listening_now": "Listening now",
     "lock": "Lock",
     "moved_title": "has indicated that their new account is now:",
     "muted_users": "Muted users",
@@ -582,6 +583,8 @@
       "enable_data_saving": "Enable data saving",
       "enable_data_saving_description": "Save data by preventing attachments from automatically loading.",
       "enable_pinch_to_zoom": "Enable pinch to zoom",
+      "fediscrobble": "FediScrobble Listening Pills",
+      "fediscrobble_description": "Show what authors were listening to on posts and live Now Playing badges on profiles that link a FediScrobble account. Makes read-only requests to linked FediScrobble servers.",
       "github_cards": "GitHub Cards",
       "github_cards_description": "When a GitHub link is posted, an accessible HTML card using the social graph meta is displayed instead of the social image.",
       "grayscale_mode": "Grayscale mode",
@@ -683,6 +686,7 @@
       "dismiss": "Dismiss",
       "read": "Read {0} description"
     },
+    "listening_to": "Listening to",
     "pinned": "Pinned post",
     "poll": {
       "count": "{0} votes|{0} vote|{0} votes",

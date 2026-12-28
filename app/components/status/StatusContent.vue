@@ -66,6 +66,7 @@ const allowEmbeddedMedia = computed(() => status.card?.html && embeddedMediaPref
         :small-picture-only="status.mediaAttachments?.length > 0"
       />
       <StatusEmbeddedMedia v-if="allowEmbeddedMedia" :status="status" />
+      <StatusListeningPill v-if="!isNested && !isPreview" :status="status" />
       <StatusCard
         v-if="status.reblog"
         :status="status.reblog" border="~ rounded"

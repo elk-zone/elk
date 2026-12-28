@@ -205,6 +205,7 @@ async function copyAccountName() {
           <div self-start mt-1>
             <AccountRolesIndicator v-if="account.roles?.length" :account="account" />
           </div>
+          <AccountListeningPill :account="account" />
         </div>
       </div>
       <label

@@ -64,6 +64,14 @@ function toggleApply() {
               {{ $t('action.apply') }}
             </button>
           </div>
+          <button
+            v-if="removable"
+            btn-outline
+            text-red
+            @click="isEditDialogOpen = false; $emit('remove')"
+          >
+            {{ $t('attachment.remove_label') }}
+          </button>
           <button btn-outline @click="isEditDialogOpen = false">
             {{ $t('action.close') }}
           </button>
